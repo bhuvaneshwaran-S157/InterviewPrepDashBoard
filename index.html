@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrepAI – AI Interview Prep Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<section id="landing" class="landing active-section">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo"><i class="fa-solid fa-brain"></i> PrepAI</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#analytics-section">Analytics</a></li>
+      <li><a href="#ai-section">AI Tools</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-theme" id="themeToggle" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn-primary" id="goToDashboard">Launch Dashboard</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="badge">🚀 AI-Powered Prep</span>
+      <h1>Crack Your Dream<br/><span class="gradient-text">Tech Interview</span></h1>
+      <p>Track DSA progress, schedule mock interviews, get AI-generated questions, and land your dream job at top product companies.</p>
+      <div class="hero-btns">
+        <button class="btn-primary large" id="startFree">Get Started Free</button>
+        <button class="btn-outline large" id="watchDemo">Watch Demo <i class="fa-solid fa-play"></i></button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>10K+</strong><span>Students</span></div>
+        <div class="stat"><strong>500+</strong><span>DSA Problems</span></div>
+        <div class="stat"><strong>50+</strong><span>Companies</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card1"><i class="fa-solid fa-code"></i> LeetCode Streak: 🔥 42</div>
+      <div class="floating-card card2"><i class="fa-solid fa-robot"></i> AI Question Ready</div>
+      <div class="floating-card card3"><i class="fa-solid fa-chart-line"></i> 87% Progress</div>
+      <div class="hero-circle"></div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section" id="features">
+    <h2 class="section-title">Everything You Need to <span class="gradient-text">Succeed</span></h2>
+    <div class="features-grid">
+      <div class="feature-card"><i class="fa-solid fa-chart-bar"></i><h3>DSA Tracker</h3><p>Track topic-wise progress with visual charts and streaks.</p></div>
+      <div class="feature-card"><i class="fa-solid fa-robot"></i><h3>AI Questions</h3><p>Get personalized interview questions powered by AI.</p></div>
+      <div class="feature-card"><i class="fa-solid fa-calendar"></i><h3>Study Planner</h3><p>Plan your daily schedule with smart calendar integration.</p></div>
+      <div class="feature-card"><i class="fa-solid fa-clock"></i><h3>Pomodoro Timer</h3><p>Stay focused with built-in Pomodoro productivity timer.</p></div>
+      <div class="feature-card"><i class="fa-solid fa-file-alt"></i><h3>Resume Review</h3><p>AI-powered resume suggestions for top tech companies.</p></div>
+      <div class="feature-card"><i class="fa-solid fa-trophy"></i><h3>Goal Tracker</h3><p>Set and track your interview preparation goals.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboard" class="dashboard hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><i class="fa-solid fa-brain"></i> PrepAI</div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="overview"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+      <a href="#" class="nav-item" data-page="dsa"><i class="fa-solid fa-code"></i><span>DSA Tracker</span></a>
+      <a href="#" class="nav-item" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      <a href="#" class="nav-item" data-page="ai-tools"><i class="fa-solid fa-robot"></i><span>AI Tools</span></a>
+      <a href="#" class="nav-item" data-page="planner"><i class="fa-solid fa-calendar"></i><span>Planner</span></a>
+      <a href="#" class="nav-item" data-page="notes"><i class="fa-solid fa-note-sticky"></i><span>Notes</span></a>
+      <a href="#" class="nav-item" data-page="goals"><i class="fa-solid fa-trophy"></i><span>Goals</span></a>
+      <a href="#" class="nav-item" data-page="timer"><i class="fa-solid fa-clock"></i><span>Timer</span></a>
+    </nav>
+    <button class="btn-outline sidebar-back" id="backToLanding"><i class="fa-solid fa-arrow-left"></i> Home</button>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search topics, questions..."/>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-theme" id="themeToggle2"><i class="fa-solid fa-moon"></i></button>
+        <button class="notif-btn" id="notifBtn"><i class="fa-solid fa-bell"></i><span class="notif-badge">3</span></button>
+        <button class="btn-primary small" id="exportPDF"><i class="fa-solid fa-download"></i> Export</button>
+        <div class="avatar">SV</div>
+      </div>
+    </header>
+
+    <!-- Notification Panel -->
+    <div class="notif-panel hidden" id="notifPanel">
+      <h4>Notifications</h4>
+      <div class="notif-item"><i class="fa-solid fa-fire"></i> You're on a 5-day streak! Keep going!</div>
+      <div class="notif-item"><i class="fa-solid fa-calendar"></i> Mock interview scheduled for tomorrow 10 AM</div>
+      <div class="notif-item"><i class="fa-solid fa-robot"></i> New AI questions available for Arrays</div>
+    </div>
+
+    <!-- Pages -->
+    <div class="pages">
+
+      <!-- OVERVIEW PAGE -->
+      <div class="page active" id="page-overview">
+        <div class="page-header">
+          <div>
+            <h2>Good Morning, Student! 👋</h2>
+            <p class="subtitle" id="motivationalQuote">Loading quote...</p>
+          </div>
+          <div class="streak-badge"><i class="fa-solid fa-fire"></i> <span id="streakCount">0</span> Day Streak</div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-code"></i></div><div><h3 id="totalSolved">0</h3><p>Problems Solved</p></div></div>
+          <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-check-circle"></i></div><div><h3 id="topicsCompleted">0</h3><p>Topics Done</p></div></div>
+          <div class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div><div><h3 id="studyHours">0h</h3><p>Study Hours</p></div></div>
+          <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-trophy"></i></div><div><h3 id="goalsCompleted">0</h3><p>Goals Done</p></div></div>
+        </div>
+
+        <!-- DSA Quick Progress -->
+        <div class="section-card">
+          <div class="card-header"><h3>DSA Topic Progress</h3><button class="btn-link" data-page="dsa">View All</button></div>
+          <div id="quickDSA"></div>
+        </div>
+
+        <!-- Recent Activity + Mini Chart -->
+        <div class="two-col">
+          <div class="section-card">
+            <h3>Weekly Activity</h3>
+            <canvas id="overviewChart" height="180"></canvas>
+          </div>
+          <div class="section-card">
+            <h3>Today's Schedule</h3>
+            <div id="todaySchedule" class="schedule-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DSA TRACKER PAGE -->
+      <div class="page hidden" id="page-dsa">
+        <div class="page-header"><h2>DSA Progress Tracker</h2></div>
+        <div class="dsa-controls">
+          <input type="text" id="dsaSearch" placeholder="Filter topics..." class="input-field"/>
+          <select id="dsaFilter" class="input-field">
+            <option value="all">All</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div id="dsaTopics" class="dsa-grid"></div>
+      </div>
+
+      <!-- ANALYTICS PAGE -->
+      <div class="page hidden" id="page-analytics">
+        <div class="page-header"><h2>Analytics</h2></div>
+        <div class="analytics-grid">
+          <div class="section-card"><h3>Weekly Study Hours</h3><canvas id="weeklyChart" height="200"></canvas></div>
+          <div class="section-card"><h3>Problems by Difficulty</h3><canvas id="difficultyChart" height="200"></canvas></div>
+          <div class="section-card full-width"><h3>Problems Solved Over Time</h3><canvas id="progressChart" height="150"></canvas></div>
+        </div>
+      </div>
+
+      <!-- AI TOOLS PAGE -->
+      <div class="page hidden" id="page-ai-tools">
+        <div class="page-header"><h2>AI Tools</h2></div>
+        <div class="ai-grid">
+          <!-- AI Questions -->
+          <div class="section-card">
+            <div class="card-header"><h3><i class="fa-solid fa-robot"></i> AI Interview Questions</h3>
+              <select id="aiCompany" class="input-field small">
+                <option>Google</option><option>Amazon</option><option>Microsoft</option><option>Meta</option><option>Apple</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="generateQ"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Questions</button>
+            <div id="aiQuestions" class="ai-questions-list"></div>
+          </div>
+          <!-- Resume Review -->
+          <div class="section-card">
+            <h3><i class="fa-solid fa-file-alt"></i> Resume Review</h3>
+            <textarea id="resumeInput" class="textarea-field" placeholder="Paste your resume text here..."></textarea>
+            <button class="btn-primary" id="reviewResume"><i class="fa-solid fa-magnifying-glass"></i> Analyze Resume</button>
+            <div id="resumeFeedback" class="feedback-box hidden"></div>
+          </div>
+          <!-- Roadmap -->
+          <div class="section-card">
+            <div class="card-header"><h3><i class="fa-solid fa-map"></i> Company Roadmap</h3>
+              <select id="roadmapCompany" class="input-field small">
+                <option>Google</option><option>Amazon</option><option>Microsoft</option><option>Meta</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="loadRoadmap">Load Roadmap</button>
+            <div id="roadmapContent" class="roadmap-list"></div>
+          </div>
+          <!-- Behavioral Tips -->
+          <div class="section-card">
+            <h3><i class="fa-solid fa-comments"></i> Behavioral Tips</h3>
+            <div id="behavioralTips" class="tips-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLANNER PAGE -->
+      <div class="page hidden" id="page-planner">
+        <div class="page-header"><h2>Study Planner</h2></div>
+        <div class="two-col">
+          <div class="section-card">
+            <h3>Calendar</h3>
+            <div id="calendar" class="calendar"></div>
+          </div>
+          <div class="section-card">
+            <h3>Schedule Mock Interview</h3>
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" id="mockCompany" class="input-field" placeholder="e.g. Google"/>
+            </div>
+            <div class="form-group">
+              <label>Date & Time</label>
+              <input type="datetime-local" id="mockDate" class="input-field"/>
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <select id="mockType" class="input-field">
+                <option>DSA Round</option><option>System Design</option><option>Behavioral</option><option>HR Round</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="scheduleMock">Schedule Interview</button>
+            <div id="mockList" class="mock-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTES PAGE -->
+      <div class="page hidden" id="page-notes">
+        <div class="page-header"><h2>Notes</h2>
+          <button class="btn-primary" id="addNote"><i class="fa-solid fa-plus"></i> New Note</button>
+        </div>
+        <div id="notesGrid" class="notes-grid"></div>
+      </div>
+
+      <!-- GOALS PAGE -->
+      <div class="page hidden" id="page-goals">
+        <div class="page-header"><h2>Goal Tracker</h2></div>
+        <div class="two-col">
+          <div class="section-card">
+            <h3>Add Goal</h3>
+            <div class="form-group"><label>Goal Title</label><input type="text" id="goalTitle" class="input-field" placeholder="e.g. Solve 50 DP problems"/></div>
+            <div class="form-group"><label>Target Date</label><input type="date" id="goalDate" class="input-field"/></div>
+            <div class="form-group"><label>Category</label>
+              <select id="goalCategory" class="input-field">
+                <option>DSA</option><option>System Design</option><option>Behavioral</option><option>Resume</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="addGoal">Add Goal</button>
+          </div>
+          <div class="section-card">
+            <h3>My Goals</h3>
+            <div id="goalsList" class="goals-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMER PAGE -->
+      <div class="page hidden" id="page-timer">
+        <div class="page-header"><h2>Pomodoro Timer</h2></div>
+        <div class="timer-container">
+          <div class="timer-modes">
+            <button class="timer-mode-btn active" data-mode="25">Pomodoro (25m)</button>
+            <button class="timer-mode-btn" data-mode="5">Short Break (5m)</button>
+            <button class="timer-mode-btn" data-mode="15">Long Break (15m)</button>
+          </div>
+          <div class="timer-circle">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="90" class="timer-bg-circle"/>
+              <circle cx="100" cy="100" r="90" class="timer-progress-circle" id="timerCircle"/>
+            </svg>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+          </div>
+          <div class="timer-controls">
+            <button class="btn-primary large" id="timerStart"><i class="fa-solid fa-play"></i> Start</button>
+            <button class="btn-outline large" id="timerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          </div>
+          <div class="timer-stats">
+            <div class="t-stat"><strong id="pomodoroCount">0</strong><span>Sessions Today</span></div>
+            <div class="t-stat"><strong id="focusTime">0m</strong><span>Focus Time</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pages -->
+  </div><!-- /main-content -->
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
